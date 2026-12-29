@@ -57,9 +57,53 @@ rl.question ("How many Small Cars?", (answer1) => {
                                     const number7 = Number (input1);                                    
                                     const number8 = Number (input2);
                                     const number9 = Number (input3);
-                                    rl.close();        
-                                                                                                                                                                                
-                                    });    
+                                   //show the customer's selections
+                                    console.log("GPS:",option (input1));
+                                    console.log("Child Seat:",option (input2));
+                                    console.log("Insurance:",option (input3));
+                                    //entering the negative number is invalid， cheak the number
+                                    if (number1<0||number2<0||number3<0||number4<0||number5<0||number6<0){
+                                        //reminder message error
+                                        console.log("Error:Input cannot be negative");
+                                    } else {
+                                        //caculate the price cost by  Vehicle rental prices
+                                        const total = number1*mainprice[0]+number2*mainprice[1]+number3*mainprice[2]+number4*mainprice[3]+number5*mainprice[4];
+                                        //caculate the price cost by Vehicle rental prices and rental days
+                                        const total1 = total*(number6);
+                                        //initialize discount to 0 and declare the discounted rental total variable
+                                        let discount = 0;
+                                        let Vehiclerentaltotal; 
+                                        // the condition is when the price is greater than 300 yuan the discount is $30                                                                           
+                                        if (total1 >= 300) {
+                                            //meet the condition for the discount
+                                            discount = 30;   
+                                            //caculate the discounted price                                       
+                                            Vehiclerentaltotal=total1 - 30;
+                                            //show the discount information
+                                            console.log("Discount:$30");
+                                            //display the discounted price
+                                            console.log("Vehicle rental total:",Vehiclerentaltotal);                                                                                            
+                                            } else {
+                                                //don't meet the condition for the discount
+                                                discount = 0;
+                                                //show the information
+                                                console.log("Don't have discount");
+                                                //caculate the discounted price
+                                                Vehiclerentaltotal = total1;
+                                                //display the original price
+                                                console.log("Vehicle rental total:",Vehiclerentaltotal);                                        
+                                            };                                                                                                                                                                            
+                                            //calculate the total cost of additional services                                   
+                                            const total2 = number7*additionalprice[0] + number8*additionalprice[1] + number9*additionalprice[2];
+                                            // Display additional service cost
+                                            console.log("Additional services:",total2);
+                                            //caculate the total price 
+                                            const total3= Vehiclerentaltotal+total2;
+                                            //show the total price
+                                            console.log("total3:",total3);       
+                                             rl.close();                                                                                                                                   
+                                    }
+                                });    
                                 });                                  
                             });
                         });
