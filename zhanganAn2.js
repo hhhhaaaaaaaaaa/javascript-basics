@@ -101,9 +101,79 @@ rl.question ("How many Small Cars?", (answer1) => {
                                             const total3= Vehiclerentaltotal+total2;
                                             //show the total price
                                             console.log("total3:",total3);       
-                                             rl.close();                                                                                                                                   
-                                    }
-                                });    
+                                            //Initialize change variable to 0
+                                            let change = 0 ;
+                                            //Define a function to repeatedly ask for payment until enough money is provided               
+                                            function askpayment () {
+                                                //ask the customer how much they will pay
+                                                rl.question ("How much will pay?", (money) => {
+                                                    //convert the money to number
+                                                    const number = Number (money);
+                                                    //if payment exceeding the total price
+                                                    if (number === total3 ){
+                                                        //caculate the change
+                                                        change = number - total3
+                                                        //show the information about payment auccessful
+                                                        console.log ("Payment auccessful");
+                                                        //show the change
+                                                        console.log("chang:",change);
+                                                        //the readline interface to end the program
+                                                        rl.close();
+                                                    } else {
+                                                        //if payment less than the total price
+                                                        if (number < total3) {
+                                                            //display the message of payment failed
+                                                            console.log ("Payment failed, please try again.");
+                                                            //ask customer to pay it again
+                                                            askpayment();
+                                                        } else {
+                                                            //if payment more than the total price
+                                                            if (number > total3) {
+                                                                //caculate the change
+                                                                change = number - total3 
+                                                                //display the message of pay auccessful                                                           
+                                                                console.log ("Payment auccessful");
+                                                                //display the message of change
+                                                                console.log ("change:",change);
+                                                            }
+                                                        }
+                                                        //display the cheaklist                                                                                                       
+                                                        console.log("Car Rental Checklist:");
+                                                        //show the number of small cars
+                                                        console.log("Small Cars:",number1);
+                                                        //show the number of Sedans
+                                                        console.log("Sedans",number2);
+                                                        //show the number of SUVs
+                                                        console.log("SUVs", number3);
+                                                        //show the number of Luxury Cars
+                                                        console.log("Luxury Cars", number4);
+                                                        //show the number of small cars
+                                                        console.log("Vans:",number5);
+                                                        //show the number of GPS
+                                                        console.log("GPS:",option (input1));
+                                                        //show the number of Child Seat                                                   
+                                                        console.log("Child Seat:",option (input2));
+                                                        //show the number of Insurance
+                                                        console.log("Insurance:",option (input3));
+                                                        //show the discount
+                                                        console.log("discount:",discount);
+                                                        //show the total price
+                                                        console.log("total price:",total3);
+                                                        //show the amount payable
+                                                        console.log("amount payable:",total3);
+                                                        //show the payment
+                                                        console.log("payment:",number);
+                                                        //show the change
+                                                        console.log("change:",change);
+                                                        //close the readline interface when the program ends
+                                                        rl.close();                                                    
+                                                        }
+                                                    });
+                                                }
+                                                //Start the first payment
+                                            askpayment();                                                     
+                                        }                                                                                                                                         
+                                    });    
                                 });                                  
                             });
                         });
@@ -112,5 +182,3 @@ rl.question ("How many Small Cars?", (answer1) => {
             });
         });
     });
-   
-                                            
